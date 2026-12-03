@@ -1,0 +1,161 @@
+site_name: 1С Специалист по платформе
+site_description: Личный навигатор по подготовке к экзамену «1С:Специалист» по платформе «1С:Предприятие 8.3»
+site_url: https://korobskoyroman.github.io/1c-spec-site/
+repo_url: https://github.com/KorobskoyRoman/1c-spec-site
+repo_name: KorobskoyRoman/1c-spec-site
+docs_dir: docs
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Светлая тема
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Тёмная тема
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.tabs
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+plugins:
+  - search:
+      lang:
+        - ru
+        - en
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+hooks:
+  - tools/mkdocs_hook.py
+nav:
+  - Главная: index.md
+  - Билеты:
+      - Все билеты: bilety/index.md
+      - Билет 1:
+          - Состав: bilety/bilet-01/index.md
+          - Оперативный учёт: bilety/bilet-01/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-01/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-01/raschety.md
+          - Бизнес-процессы: bilety/bilet-01/biznes-processy.md
+      - Билет 2:
+          - Состав: bilety/bilet-02/index.md
+          - Оперативный учёт: bilety/bilet-02/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-02/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-02/raschety.md
+          - Управляемые формы: bilety/bilet-02/upravlyaemye-formy.md
+      - Билет 3:
+          - Состав: bilety/bilet-03/index.md
+          - Оперативный учёт: bilety/bilet-03/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-03/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-03/raschety.md
+          - Управляемые формы: bilety/bilet-03/upravlyaemye-formy.md
+      - Билет 4:
+          - Состав: bilety/bilet-04/index.md
+          - Оперативный учёт: bilety/bilet-04/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-04/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-04/raschety.md
+          - Управляемые формы: bilety/bilet-04/upravlyaemye-formy.md
+      - Билет 5:
+          - Состав: bilety/bilet-05/index.md
+          - Оперативный учёт: bilety/bilet-05/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-05/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-05/raschety.md
+          - Бизнес-процессы: bilety/bilet-05/biznes-processy.md
+      - Билет 6:
+          - Состав: bilety/bilet-06/index.md
+          - Оперативный учёт: bilety/bilet-06/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-06/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-06/raschety.md
+          - Управляемые формы: bilety/bilet-06/upravlyaemye-formy.md
+      - Билет 7:
+          - Состав: bilety/bilet-07/index.md
+          - Оперативный учёт: bilety/bilet-07/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-07/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-07/raschety.md
+          - Управляемые формы: bilety/bilet-07/upravlyaemye-formy.md
+      - Билет 8:
+          - Состав: bilety/bilet-08/index.md
+          - Оперативный учёт: bilety/bilet-08/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-08/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-08/raschety.md
+          - Управляемые формы: bilety/bilet-08/upravlyaemye-formy.md
+      - Билет 9:
+          - Состав: bilety/bilet-09/index.md
+          - Оперативный учёт: bilety/bilet-09/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-09/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-09/raschety.md
+          - Управляемые формы: bilety/bilet-09/upravlyaemye-formy.md
+      - Билет 10:
+          - Состав: bilety/bilet-10/index.md
+          - Оперативный учёт: bilety/bilet-10/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-10/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-10/raschety.md
+          - Бизнес-процессы: bilety/bilet-10/biznes-processy.md
+      - Билет 11:
+          - Состав: bilety/bilet-11/index.md
+          - Оперативный учёт: bilety/bilet-11/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-11/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-11/raschety.md
+          - Бизнес-процессы: bilety/bilet-11/biznes-processy.md
+      - Билет 12:
+          - Состав: bilety/bilet-12/index.md
+          - Оперативный учёт: bilety/bilet-12/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-12/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-12/raschety.md
+          - Бизнес-процессы: bilety/bilet-12/biznes-processy.md
+      - Билет 13:
+          - Состав: bilety/bilet-13/index.md
+          - Оперативный учёт: bilety/bilet-13/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-13/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-13/raschety.md
+          - Бизнес-процессы: bilety/bilet-13/biznes-processy.md
+      - Билет 14:
+          - Состав: bilety/bilet-14/index.md
+          - Оперативный учёт: bilety/bilet-14/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-14/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-14/raschety.md
+          - Управляемые формы: bilety/bilet-14/upravlyaemye-formy.md
+      - Билет 15:
+          - Состав: bilety/bilet-15/index.md
+          - Оперативный учёт: bilety/bilet-15/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-15/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-15/raschety.md
+          - Бизнес-процессы: bilety/bilet-15/biznes-processy.md
+      - Билет 16:
+          - Состав: bilety/bilet-16/index.md
+          - Оперативный учёт: bilety/bilet-16/operativnyy-uchet.md
+          - Бухгалтерский учёт: bilety/bilet-16/buhgalterskiy-uchet.md
+          - Периодические расчёты: bilety/bilet-16/raschety.md
+          - Управляемые формы: bilety/bilet-16/upravlyaemye-formy.md
+  - Разделы:
+      - Оперативный учёт: operativnyy-uchet/index.md
+      - Бухгалтерский учёт: buhgalterskiy-uchet/index.md
+      - Периодические расчёты: slozhnye-raschety/index.md
+      - Бизнес-процессы: biznes-processy/index.md
+      - Управляемые формы: upravlyaemye-formy/index.md
+  - Дополнительные:
+      - Список: dopolnitelnye/index.md
+      - Трансфертные цены: dopolnitelnye/ou-01.md
+      - Комитенты: dopolnitelnye/ou-02.md
+      - Кролики: dopolnitelnye/bu-01.md
+      - Возврат товара: dopolnitelnye/bu-02.md
+      - Сроки годности: dopolnitelnye/bu-03.md
+      - Учёт рабочего времени: dopolnitelnye/spr-01.md
+      - Форма физического лица: dopolnitelnye/uf-01.md
+  - Шаблон задачи: shablon.md
