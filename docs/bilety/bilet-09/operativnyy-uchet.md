@@ -361,7 +361,13 @@
 <tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center">Харак-ка</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center">Товар</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center">Нач. остаток</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center">Приход</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center">Расход</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center">Кон. остаток</td></tr>
 </table>
 
-Параметры области:
+Свойства ячеек:
 
-- НачалоПериода = `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = Д")`
-- КонецПериода = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = Д")`
+- «Ведомость товаров с [НачалоПериода] по [КонецПериода].»: Заполнение = Шаблон
+
+Параметры макета:
+
+| Имя параметра | Выражение |
+| --- | --- |
+| НачалоПериода | `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = Д")` |
+| КонецПериода | `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = Д")` |
