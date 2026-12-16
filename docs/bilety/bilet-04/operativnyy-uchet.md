@@ -391,7 +391,22 @@
 - КонецПериода, в варианте выключен
 - Период
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Движения товаров с по»
-- Склад: «Склад Товар Нач. ост. Приход Расход Кон.ост»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Движения товаров с [НачалоПериода] по [КонецПериода]</td></tr>
+</table>
+
+Параметры области:
+
+- НачалоПериода = `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = Д")`
+- КонецПериода = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = Д")`
+
+**Макет2** — заголовок группировки «Склад», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Склад</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Товар</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Нач. ост.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Приход</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Расход</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Кон.ост</td></tr>
+</table>

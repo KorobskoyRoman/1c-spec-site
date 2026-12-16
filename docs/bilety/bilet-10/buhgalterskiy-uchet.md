@@ -506,11 +506,24 @@
 
 - КонецПериода = 2019-06-09
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Недошедшие товары на»
-- СкладПолучатель: «Склад
-получатель Товар Отправлено
-кол/сум Получено
-кол/сум Потери
-кол./сум.»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Недошедшие товары на [Период]</td></tr>
+</table>
+
+Параметры области:
+
+- Период = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ= Д")`
+
+**Макет2** — заголовок группировки «СкладПолучатель», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Склад
+получатель</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Товар</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Отправлено
+кол/сум</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Получено
+кол/сум</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Потери
+кол./сум.</td></tr>
+</table>

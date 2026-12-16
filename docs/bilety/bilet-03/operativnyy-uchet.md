@@ -496,11 +496,26 @@
 - КонецПериода, в варианте выключен
 - Период
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Движения товаров за период с по»
-- Номенклатура: «Номенклатура Партия Нач. ост. 
-Кол./Сум. Приход
-Кол./Сум. Расход
-Кол./Сум. Кон. ост.
-Кол./Сум.»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Движения товаров за период с [НачалоПериода] по [КонецПериода]</td></tr>
+</table>
+
+Параметры области:
+
+- НачалоПериода = `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = Д")`
+- КонецПериода = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = Д")`
+
+**Макет2** — заголовок группировки «Номенклатура», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Номенклатура</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Партия</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Нач. ост. 
+Кол./Сум.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Приход
+Кол./Сум.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Расход
+Кол./Сум.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Кон. ост.
+Кол./Сум.</td></tr>
+</table>

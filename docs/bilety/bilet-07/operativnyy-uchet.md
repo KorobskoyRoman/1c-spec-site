@@ -492,10 +492,24 @@
 
 - Период
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Продажи с по»
-- Номенклатура: «Номенлатура Кол-во Себест-сть
-руб./дол. Продажа
-руб./дол. Прибыль
-руб./дол.»
+**Макет1** — заголовок группировки «Номенклатура», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Номенлатура</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Кол-во</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Себест-сть
+руб./дол.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Продажа
+руб./дол.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Прибыль
+руб./дол.</td></tr>
+</table>
+
+**Макет2** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Продажи с [НачалоПериода] по [КонецПериода]</td></tr>
+</table>
+
+Параметры области:
+
+- НачалоПериода = `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = D")`
+- КонецПериода = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = D")`

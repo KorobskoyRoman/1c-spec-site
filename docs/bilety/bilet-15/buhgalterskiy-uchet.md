@@ -442,6 +442,18 @@
 
 - Период
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Продажи товаров за период с по Страна Количество Себестоимость Сумма продажи Товар»
+**Макет2** — заголовок группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle" colspan="4">Продажи товаров за период с [НачалоПериода] по [КонецПериода]</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Страна</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700" rowspan="2">Количество</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700" rowspan="2">Себестоимость</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700" rowspan="2">Сумма продажи</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Товар</td></tr>
+</table>
+
+Параметры области:
+
+- НачалоПериода = `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = D")`
+- КонецПериода = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = D")`

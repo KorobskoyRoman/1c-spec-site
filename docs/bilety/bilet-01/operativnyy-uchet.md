@@ -442,6 +442,15 @@
 
 - Период = 2019-12-31
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Остатки товаров на»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Остатки товаров на [Период]</td></tr>
+</table>
+
+Параметры области:
+
+- Период = `Формат (ПараметрыДанных.Период, "ДЛФ = Д")`

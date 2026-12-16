@@ -460,8 +460,18 @@
 
 - Период = 2019-07-31
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Анализ недоотгруженных заказов покупателей на Регион Заказ Оборудование Не
-закуплено Не
-отгружено»
+**Макет2** — заголовок группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle" colspan="5">Анализ недоотгруженных заказов покупателей на [Период]</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Регион</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Заказ</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Оборудование</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Не
+закуплено</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Не
+отгружено</td></tr>
+</table>
+
+Параметры области:
+
+- Период = `Формат (ПараметрыДанных.Период, "ДЛФ = Д")`

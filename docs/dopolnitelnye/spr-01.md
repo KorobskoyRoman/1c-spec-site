@@ -284,3 +284,15 @@
 #### Параметры варианта
 
 - Период
+
+#### Макет
+
+**Макет1** — макет группировки «ПериодРегистрации», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">[ПериодРегистрации]</td></tr>
+</table>
+
+Параметры области:
+
+- ПериодРегистрации = `ПериодРегистрации`

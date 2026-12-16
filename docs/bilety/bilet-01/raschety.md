@@ -437,6 +437,15 @@
 
 - Месяц = 2016-06-01
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Месяц:»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;height:0.55em">&#160;</td></tr>
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Месяц: [МесяцОтбора]</td></tr>
+</table>
+
+Параметры области:
+
+- МесяцОтбора = `Формат (ПараметрыДанных.Месяц, "ДФ = 'ММММ гггг ""г.""'")`

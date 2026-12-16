@@ -316,9 +316,23 @@
 
 - Период
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Отгрузки товаров за период с по»
-- Товар: «Товар Отгружено нами
-Кол./сум. Получено покупателем
-Кол./сум.»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle">Отгрузки товаров за период с [НачалоПериода] по [КонецПериода]</td></tr>
+</table>
+
+Параметры области:
+
+- НачалоПериода = `Формат (ПараметрыДанных.НачалоПериода, "ДЛФ = Д")`
+- КонецПериода = `Формат (ПараметрыДанных.КонецПериода, "ДЛФ = Д")`
+
+**Макет2** — заголовок группировки «Товар», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Товар</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Отгружено нами
+Кол./сум.</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Получено покупателем
+Кол./сум.</td></tr>
+</table>

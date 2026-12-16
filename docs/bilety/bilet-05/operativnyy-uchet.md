@@ -339,8 +339,32 @@
 
 - Период = 2016-07-01
 
-#### Макет заголовка
+#### Макет
 
-- Заголовок: «Состояние взаиморасчетов на»
-- Проект: «Руб.»
-- Контрагент: «Контрагент/Проект»
+**Макет1** — макет группировки «Заголовок», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;font-weight:700">Состояние взаиморасчетов на [Период]</td></tr>
+</table>
+
+Параметры области:
+
+- Период = `Формат (ПараметрыДанных.Период, "ДЛФ = D")`
+
+**Макет2** — макет группировки «Проект», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;font-weight:700">[Проект]
+Руб.[Валюта]</td></tr>
+</table>
+
+Параметры области:
+
+- Проект = `Представление(Проект)`
+- Валюта = `ВалютаПредставление`
+
+**Макет3** — заголовок группировки «Контрагент», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;font-weight:700">Контрагент/Проект</td></tr>
+</table>

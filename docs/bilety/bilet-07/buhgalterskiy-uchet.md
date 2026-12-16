@@ -343,8 +343,12 @@
 
 - Период
 
-#### Макет заголовка
+#### Макет
 
-- Контрагент: «Контрагент Договор Документ Оплата
-Руб./Евро Отгрузка
-Руб./Евро»
+**Макет1** — заголовок группировки «Контрагент», шапка
+
+<table style="border-collapse:collapse;margin:0.4em 0 0.8em;width:auto">
+<tr><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Контрагент</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Договор</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Документ</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Оплата
+Руб./Евро</td><td style="border:1px solid rgba(127,127,127,.45);padding:0.35em 0.7em;vertical-align:middle;text-align:center;font-weight:700">Отгрузка
+Руб./Евро</td></tr>
+</table>
