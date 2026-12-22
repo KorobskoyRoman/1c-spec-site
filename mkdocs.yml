@@ -2,29 +2,34 @@ site_name: 1С Специалист по платформе
 site_description: Личный навигатор по подготовке к экзамену «1С:Специалист» по платформе «1С:Предприятие 8.3»
 site_url: https://korobskoyroman.github.io/1c-spec-site/
 repo_url: https://github.com/KorobskoyRoman/1c-spec-site
-repo_name: KorobskoyRoman/1c-spec-site
+repo_name: 1c-spec-site
 docs_dir: docs
 theme:
   name: material
   language: ru
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
   palette:
     - scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: teal
+      accent: amber
       toggle:
         icon: material/brightness-4
         name: Светлая тема
     - scheme: default
-      primary: indigo
-      accent: indigo
+      primary: teal
+      accent: amber
       toggle:
         icon: material/brightness-7
         name: Тёмная тема
   features:
     - navigation.instant
     - navigation.tracking
-    - navigation.sections
     - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.prune
+    - navigation.indexes
     - search.suggest
     - search.highlight
     - content.code.copy
@@ -36,13 +41,22 @@ plugins:
         - en
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - pymdownx.details
   - pymdownx.superfences
   - tables
   - toc:
       permalink: true
+extra_css:
+  - stylesheets/extra.css
 hooks:
   - tools/mkdocs_hook.py
+exclude_docs: |
+  telegram/NAV.md
+validation:
+  nav:
+    omitted_files: ignore
 nav:
   - Главная: index.md
   - Билеты:
@@ -143,6 +157,8 @@ nav:
           - Бухгалтерский учёт: bilety/bilet-16/buhgalterskiy-uchet.md
           - Периодические расчёты: bilety/bilet-16/raschety.md
           - Управляемые формы: bilety/bilet-16/upravlyaemye-formy.md
+  - Билеты из Telegram: telegram/index.md
+  - Выгрузки: vygruzki.md
   - Разделы:
       - Оперативный учёт: operativnyy-uchet/index.md
       - Бухгалтерский учёт: buhgalterskiy-uchet/index.md
