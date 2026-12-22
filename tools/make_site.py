@@ -259,7 +259,7 @@ HOW_OBJECT = re.compile(
 HOW_PROSE = re.compile(
     r"^(Добавлен|Для |В |По |Поскольку |Хранение |Создан|Создаем|Создаём|"
     r"Настраиваем|Если |При |Отчет|Отчёт|Использует|Не использует|НЕ |"
-    r"Зависит|Не зависит|Себестоимость|Сам |Так как|Это |Дт |Чтобы )",
+    r"Зависит|Не зависит|Себестоимость |Сам |Так как|Это |Дт |Чтобы )",
 )
 
 
@@ -408,8 +408,22 @@ def format_how_lines(text):
             value = field.group(2).strip(" :")
             values = [value] if value else []
             j = i + 1
-            while j < len(lines) and is_short_value(lines[j]):
-                values.append(lines[j].strip(" ,;."))
+            while j < len(lines) and (
+                is_short_value(lines[j])
+                or (
+                    label.lower().startswith("регистратор")
+                    and re.match(r"^Документ\s+.+$", lines[j].rstrip("."), re.I)
+                    and not lines[j].endswith(".")
+                    and (
+                        j + 1 >= len(lines)
+                        or not HOW_FIELD.match(lines[j + 1])
+                    )
+                )
+            ):
+                item = lines[j].strip(" ,;.")
+                if label.lower().startswith("регистратор"):
+                    item = re.sub(r"^Документ\s*", "", item, flags=re.I).strip(" ,;.")
+                values.append(item)
                 j += 1
             if values:
                 split_values = []
@@ -436,8 +450,9 @@ def format_how_lines(text):
                     joined = comma_names(", ".join(values) if values else "нет")
                 out.append(f"- {label}: {joined or 'нет'}")
             elif label.lower().startswith("регистратор"):
-                joined = comma_names(" ".join(values))
-                out.append(f"- Регистраторы: {joined}")
+                joined = comma_names(", ".join(v for v in values if v))
+                if joined:
+                    out.append(f"- Регистраторы: {joined}")
             elif label.lower().startswith("вид"):
                 joined = comma_names(", ".join(values) if values else "")
                 out.append(f"- {label}: {joined}".rstrip(": "))
@@ -534,6 +549,239 @@ def format_how(text):
     if "\n" in text:
         return format_how_lines(text)
     return format_how_blob(text)
+
+
+def object_body_without_code(body):
+    lines = []
+    in_code = False
+    for line in body.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code or line.startswith("#### "):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def field_name(item):
+    return item.split(",")[0].strip()
+
+
+def recorders_from_objects(objects):
+    mapping = {}
+    for name, body in objects:
+        title = russianize_title(name)
+        if not title.startswith("Документ "):
+            continue
+        doc = title[len("Документ "):].strip()
+        props = russianize(object_body_without_code(body))
+        match = re.search(r"(?m)^- Движения:\s*(.+)$", props)
+        if not match:
+            continue
+        for register in [part.strip() for part in match.group(1).split(",") if part.strip()]:
+            mapping.setdefault(register, [])
+            if doc not in mapping[register]:
+                mapping[register].append(doc)
+    return mapping
+
+
+def register_heading_name(line):
+    text = line.strip().rstrip(".")
+    lowered = text.lower()
+    for prefix in (
+        "регистр бухгалтерии ",
+        "регистр накопления ",
+        "регистр сведений ",
+        "регистр расчёта ",
+        "регистр расчета ",
+    ):
+        if lowered.startswith(prefix):
+            return text[len(prefix):].strip(" .")
+    return ""
+
+
+def fill_empty_recorders(how, objects):
+    if not how:
+        return how
+    mapping = recorders_from_objects(objects)
+    lines = how.splitlines()
+    current = ""
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        heading = register_heading_name(line)
+        if heading:
+            current = heading
+        if re.match(r"^- Регистраторы:\s*$", line):
+            names = []
+            for key, docs in mapping.items():
+                if key.lower() == current.lower():
+                    names = docs
+                    break
+            if names:
+                out.append("- Регистраторы: " + ", ".join(names))
+            i += 1
+            while i < len(lines) and re.match(r"^- Регистраторы:\s*$", lines[i]):
+                i += 1
+            continue
+        out.append(line)
+        i += 1
+    return "\n".join(out).strip()
+
+
+def recorder_names_for(mapping, heading):
+    for key, docs in mapping.items():
+        if key.lower() == heading.lower():
+            return docs
+    return []
+
+
+def ensure_recorders(how, objects):
+    if not how:
+        return how
+    mapping = recorders_from_objects(objects)
+    if not mapping:
+        return how
+    lines = how.splitlines()
+    out = []
+    current = ""
+    seen = False
+
+    def flush():
+        nonlocal current, seen
+        if current and not seen:
+            names = recorder_names_for(mapping, current)
+            if names:
+                insert_at = len(out)
+                while insert_at > 0 and out[insert_at - 1] == "":
+                    insert_at -= 1
+                out.insert(insert_at, "- Регистраторы: " + ", ".join(names))
+        current = ""
+        seen = False
+
+    for line in lines:
+        heading = register_heading_name(line)
+        if heading:
+            flush()
+            current = heading
+            seen = False
+            out.append(line)
+            continue
+        if current:
+            if line.startswith("- Регистраторы:"):
+                seen = True
+            elif line and not line.startswith("- ") and (
+                HOW_OBJECT.match(line)
+                or line.startswith("Документ")
+                or HOW_PROSE.match(line)
+            ):
+                flush()
+        out.append(line)
+    flush()
+    return "\n".join(out).strip()
+
+
+def how_from_objects(objects):
+    mapping = recorders_from_objects(objects)
+    blocks = []
+    for name, body in objects:
+        title = russianize_title(name)
+        if is_uuid(title):
+            continue
+        props = russianize(object_body_without_code(body))
+        interesting = title.startswith(
+            (
+                "Регистр",
+                "План",
+                "Документ",
+                "Справочник",
+                "Задача",
+                "Бизнес-процесс",
+                "Перечисление",
+                "Отчёт",
+                "Отчет",
+            )
+        ) or "предопредел" in title.lower() or title.startswith("Карта")
+        if not interesting:
+            continue
+        bullets = []
+        nested = ""
+        pending = []
+        for raw in props.splitlines():
+            line = raw.strip()
+            if not line or line == title.split(" ", 1)[-1]:
+                continue
+            if line.startswith("- "):
+                item = line[2:].strip()
+                if item.endswith(":") and item[:-1] in (
+                    "Измерения",
+                    "Ресурсы",
+                    "Реквизиты",
+                    "Реквизиты адресации",
+                ):
+                    if nested and pending:
+                        bullets.append(f"- {nested}: {', '.join(pending)}")
+                    nested = item[:-1]
+                    pending = []
+                    continue
+                if nested:
+                    pending.append(field_name(item))
+                    continue
+                bullets.append(f"- {item}")
+                continue
+            if nested and pending:
+                bullets.append(f"- {nested}: {', '.join(pending)}")
+                nested = ""
+                pending = []
+            if line.startswith("- "):
+                continue
+            if ":" in line and not line.startswith("http"):
+                bullets.append(f"- {line}")
+            elif title.startswith("План счетов") or "предопредел" in title.lower():
+                bullets.append(f"- {line.lstrip('- ').strip()}")
+        if nested and pending:
+            bullets.append(f"- {nested}: {', '.join(pending)}")
+        register_name = register_heading_name(title)
+        if register_name:
+            for key, docs in mapping.items():
+                if key.lower() == register_name.lower():
+                    bullets.append("- Регистраторы: " + ", ".join(docs))
+                    break
+        if not bullets and not props:
+            if title.startswith(("Справочник", "Отчёт", "Отчет", "Перечисление")):
+                continue
+        block = [title, ""]
+        if bullets:
+            block.extend(bullets)
+        elif props:
+            block.append(props)
+        else:
+            continue
+        blocks.append("\n".join(block))
+    return "\n\n".join(blocks).strip()
+
+
+def result_how(parsed):
+    how = format_how(russianize(parsed["how"]))
+    how = fill_empty_recorders(how, parsed["objects"])
+    how = ensure_recorders(how, parsed["objects"])
+    if how and not re.search(r"(?m)^\s*[-*]\s+\S", how):
+        lines = [line.strip() for line in how.splitlines() if line.strip()]
+        if len(lines) >= 2:
+            how = "\n".join(f"- {line}" for line in lines)
+    if how:
+        return how
+    return how_from_objects(parsed["objects"])
+
+
+def extract_configurator(text):
+    match = re.search(
+        r"(?ms)^## Что важно в конфигураторе\n.*?(?=^## |\Z)",
+        text,
+    )
+    return match.group(0).strip() if match else ""
 
 
 def theme_of(how, fallback):
@@ -1846,9 +2094,9 @@ def catalog_brief(text):
     return text
 
 
-def render_task(parsed, title, type_key, type_href, ticket_href, dump_path, extra=False, brief="", dump_href=""):
-    how = format_how(russianize(parsed["how"]))
-    theme = theme_of(parsed["how"], title)
+def render_task(parsed, title, type_key, type_href, ticket_href, dump_path, extra=False, brief="", dump_href="", configurator=""):
+    how = result_how(parsed)
+    theme = theme_of(parsed["how"] or how, title)
     grouped = {"doc": [], "reg": [], "cat": [], "report": [], "other": []}
     prepared = []
     for name, body in parsed["objects"]:
@@ -1883,6 +2131,8 @@ def render_task(parsed, title, type_key, type_href, ticket_href, dump_path, extr
             "Описания этого раздела в PDF нет. Страница собрана по выгрузке конфигурации.",
             "",
         ]
+    if configurator:
+        parts += [configurator, ""]
 
     parts += ["## Тема", "", theme, ""]
     parts += ["## Что должно получиться", ""]
@@ -1985,6 +2235,9 @@ def main():
         rows = []
         for filename, type_key, label, type_slug, parsed in present:
             page = ticket_dir / filename
+            configurator = ""
+            if page.exists():
+                configurator = extract_configurator(page.read_text(encoding="utf-8"))
             body = render_task(
                 parsed,
                 f"Билет {number}. {label}",
@@ -1993,6 +2246,7 @@ def main():
                 "index.md",
                 f"src/bilety/bilet-{number:02d}",
                 brief=brief_for(f"bilet-{number:02d}/{filename}"),
+                configurator=configurator,
             )
             page.write_text(body, encoding="utf-8")
             primary, second = book_pair(parsed["book"])
@@ -2039,6 +2293,10 @@ def main():
         label = BY_FILE[filename][1]
         type_slug = BY_FILE[filename][2]
         page_name = f"{folder_id}.md"
+        extra_page = extra_dir / page_name
+        configurator = ""
+        if extra_page.exists():
+            configurator = extract_configurator(extra_page.read_text(encoding="utf-8"))
         body = render_task(
             parsed,
             f"Дополнительно. {theme_name}",
@@ -2049,8 +2307,9 @@ def main():
             extra=True,
             brief=brief_for(f"extra/{folder_id}"),
             dump_href=f"../dt/{folder_id}.dt",
+            configurator=configurator,
         )
-        (extra_dir / page_name).write_text(body, encoding="utf-8")
+        extra_page.write_text(body, encoding="utf-8")
         primary, second = book_pair(parsed["book"])
         tasks.append(
             {
