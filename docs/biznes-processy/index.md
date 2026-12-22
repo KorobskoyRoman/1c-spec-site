@@ -7,9 +7,9 @@
 | Где | Сборник 2022 | О чём решение |
 | --- | --- | --- |
 | [Билет 1](../bilety/bilet-01/biznes-processy.md) | 4.10, рядом 4.6 | Параметр Сеанса ТекущийСотрудник (тип СправочникСсылка.ФизическиеЛица) |
-| [Билет 5](../bilety/bilet-05/biznes-processy.md) | 4.9, рядом 4.10 | Создан |
-| [Билет 10](../bilety/bilet-10/biznes-processy.md) | 4.10, рядом 4.2 | Создан |
-| [Билет 11](../bilety/bilet-11/biznes-processy.md) | 4.10, рядом 4.3 | Создан |
-| [Билет 12](../bilety/bilet-12/biznes-processy.md) | 4.4, рядом 4.8 | Создан |
-| [Билет 13](../bilety/bilet-13/biznes-processy.md) | 4.5, рядом 4.10 | Создан |
+| [Билет 5](../bilety/bilet-05/biznes-processy.md) | 4.9, рядом 4.10 | Создан Параметр Сеанса |
+| [Билет 10](../bilety/bilet-10/biznes-processy.md) | 4.10, рядом 4.2 | Создан Параметр Сеанса |
+| [Билет 11](../bilety/bilet-11/biznes-processy.md) | 4.10, рядом 4.3 | Создан Параметр Сеанса |
+| [Билет 12](../bilety/bilet-12/biznes-processy.md) | 4.4, рядом 4.8 | Создан Параметр Сеанса |
+| [Билет 13](../bilety/bilet-13/biznes-processy.md) | 4.5, рядом 4.10 | Создан Параметр Сеанса |
 | [Билет 15](../bilety/bilet-15/biznes-processy.md) | 4.7, рядом 4.3 | Бизнес-процессы |

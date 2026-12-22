@@ -222,8 +222,297 @@ FIELD_MARKS = (
 )
 
 
-def format_how(text):
+KIND_PREFIX = (
+    ("РегистрБухгалтерии.", "Регистр бухгалтерии."),
+    ("РегистрНакопления.", "Регистр накопления."),
+    ("РегистрСведений.", "Регистр сведений."),
+    ("РегистрРасчета.", "Регистр расчёта."),
+    ("РегистрБухгалтерии", "Регистр бухгалтерии"),
+    ("РегистрНакопления", "Регистр накопления"),
+    ("РегистрСведений", "Регистр сведений"),
+    ("РегистрРасчета", "Регистр расчёта"),
+    ("Регистр Накопления", "Регистр накопления"),
+    ("Регистр Сведений", "Регистр сведений"),
+    ("Регистр сведений", "Регистр сведений"),
+    ("ПланСчетов", "План счетов"),
+    ("ДокументРасходная", "Документ Расходная"),
+    ("ДокументПриходная", "Документ Приходная"),
+    ("БизнесПроцесс ", "Бизнес-процесс "),
+    ("БизнесПроцессы:", "Бизнес-процессы:"),
+    ("Виды Субконто", "Виды субконто"),
+)
+
+HOW_FIELD = re.compile(
+    r"^(Измерения|Измерение|Ресурсы|Ресурс|РеквизитыАдресации|Реквизиты адресации|"
+    r"Реквизиты|Реквизит|Тип регистра|Периодичность|Режим записи|Регистраторы|"
+    r"Перерасчеты|Перерасчёт|Адресация|Формы|Виды расчета|Виды субконто|План счетов|"
+    r"Методика проведения|Основной реквизит адресации|ТекущийИсполнитель|"
+    r"Текущий исполнитель|ТабЧасть|Таб\.часть|Владелец|Вид регистра|Тип\b|Вид\b)\s*:?\s*(.*)$",
+    re.I,
+)
+HOW_OBJECT = re.compile(
+    r"^(Регистр (?:бухгалтерии|накопления|сведений|расчёта|расчета)|"
+    r"Документ|Справочник|План счетов|План видов|ПВР|Задача|Бизнес-процесс|"
+    r"Отчет|Отчёт|Общий модуль|Перечисление|Параметр сеанса|Параметр Сеанса)\b",
+    re.I,
+)
+HOW_PROSE = re.compile(
+    r"^(Добавлен|Для |В |По |Поскольку |Хранение |Создан|Создаем|Создаём|"
+    r"Настраиваем|Если |При |Отчет|Отчёт|Использует|Не использует|НЕ |"
+    r"Зависит|Не зависит|Себестоимость|Сам |Так как|Это |Дт |Чтобы )",
+)
+
+
+def strip_cut_ellipsis(text):
+    text = text.replace("....", "…").replace("...", "…")
+    if re.fullmatch(r"[.…]+", text.strip()):
+        return ""
+    text = re.sub(r"\s*…+\s*", " — ", text)
+    text = re.sub(r"(?:\s*—\s*)+$", "", text)
+    text = re.sub(r"[ \t]+", " ", text).strip(" \t-")
+    return text.strip()
+
+
+def humanize_kind(line):
+    for src, dst in KIND_PREFIX:
+        if not line.startswith(src):
+            continue
+        rest = line[len(src):]
+        if src.endswith(".") and rest[:1].isalnum():
+            continue
+        if rest and rest[0] not in " .,:;":
+            rest = " " + rest
+        return (dst + rest).strip()
+    return line
+
+
+def comma_names(text):
+    text = text.strip(" ,;")
+    if not text or "," in text or "(" in text:
+        return text
+    parts = text.split()
+    if len(parts) < 2:
+        return text
+
+    def identifier(part):
+        return bool(re.match(r"^[A-ZА-ЯЁ][A-Za-zА-ЯЁа-яё0-9]*$", part))
+
+    if not all(identifier(part) for part in parts):
+        return text
+    if not any(re.search(r"[a-zа-яё][A-ZА-ЯЁ]", part) for part in parts):
+        if not all(re.match(r"^[A-ZА-ЯЁ][a-zа-яё]+$", part) for part in parts):
+            return text
+    return ", ".join(parts)
+
+
+def split_resources(text):
+    text = text.strip()
+    if not text:
+        return []
+    parts = re.split(
+        r"(?<=балансовый)\s+(?=[A-ZА-ЯЁ])|(?<=Балансовый)\s+(?=[A-ZА-ЯЁ])|"
+        r"(?<=не балансовый)\s+(?=[A-ZА-ЯЁ])|(?<=Не балансовый)\s+(?=[A-ZА-ЯЁ])|"
+        r"(?<=НЕ балансовый)\s+(?=[A-ZА-ЯЁ])",
+        text,
+        flags=re.I,
+    )
+    cleaned = [part.strip(" ;.") for part in parts if part.strip(" ;.")]
+    return cleaned or [text]
+
+
+def is_account_line(line):
+    return bool(re.match(r"^Сч[её]т", line, re.I))
+
+
+def is_short_value(line):
+    if not line or len(line) > 90:
+        return False
+    if HOW_OBJECT.match(line) or HOW_FIELD.match(line) or HOW_PROSE.match(line):
+        return False
+    if is_account_line(line):
+        return False
+    if line.endswith(".") and len(line) > 40:
+        return False
+    return True
+
+
+def format_subconto_tail(line):
+    line = line.replace("ВидыСубконто", "субконто")
+    line = re.sub(r"^Счет\s+", "Счёт ", line)
+    line = re.sub(r"^Счет([A-ZА-ЯЁ])", r"Счёт \1", line)
+    line = re.sub(r"\bСуммовой\s+([Дд]а|[Нн]ет)\b", r"суммовой: \1", line)
+    line = re.sub(r"\bКоличественный\s+([Дд]а|[Нн]ет)\b", r"количественный: \1", line)
+    line = re.sub(r"\bКоличественный\b", "количественный", line)
+    line = re.sub(r"\bОбороты\s+([Дд]а|[Нн]ет)\b", r"обороты: \1", line)
+    line = re.sub(r"\bпартия\b", "Партия", line)
+    line = re.sub(r"\.\s+(?=обороты:)", "; ", line, flags=re.I)
+    items = []
+    for chunk in re.split(r"(?<=\.)\s+", line.strip()):
+        chunk = chunk.strip(" .")
+        if not chunk:
+            continue
+        pieces = re.split(
+            r"(?<=обороты: Да)\s+(?=[A-ZА-ЯЁ])|(?<=обороты: да)\s+(?=[A-ZА-ЯЁ])|"
+            r"(?<=обороты: Нет)\s+(?=[A-ZА-ЯЁ])|(?<=обороты: нет)\s+(?=[A-ZА-ЯЁ])|"
+            r"(?<=суммовой: Да)\s+(?=[A-ZА-ЯЁ])|(?<=суммовой: да)\s+(?=[A-ZА-ЯЁ])|"
+            r"(?<=суммовой: Нет)\s+(?=[A-ZА-ЯЁ])|(?<=суммовой: нет)\s+(?=[A-ZА-ЯЁ])",
+            chunk,
+        )
+        for piece in pieces:
+            if re.search(r"\bсубконто\b", piece, re.I):
+                flags = re.split(
+                    r",\s*(?=субконто\b)|,\s*(?=[^,]*\b(?:суммовой|обороты|количественный)\b)|"
+                    r";\s*",
+                    piece,
+                    flags=re.I,
+                )
+            else:
+                flags = re.split(r",\s*(?=субконто\b)|,\s*(?=[A-ZА-ЯЁa-zа-яё])", piece)
+            current = ""
+            for flag in flags:
+                flag = flag.strip(" ,.")
+                if not flag:
+                    continue
+                join_flag = re.match(
+                    r"^(субконто|Суммовой|суммовой|Количественный|количественный|"
+                    r"обороты|партия|Партия)\b",
+                    flag,
+                )
+                keep_names = (
+                    current.lower().startswith("субконто")
+                    and not join_flag
+                    and "обороты" not in flag.lower()
+                    and "суммовой" not in flag.lower()
+                )
+                if current and (join_flag or keep_names):
+                    current += (", " if keep_names else "; ") + flag
+                else:
+                    if current:
+                        items.append(current)
+                    current = flag
+            if current:
+                items.append(current)
+    return items
+
+
+def format_how_lines(text):
+    raw_lines = [humanize_kind(strip_cut_ellipsis(line)) for line in text.splitlines()]
+    lines = [line for line in raw_lines if line]
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        field = HOW_FIELD.match(line)
+        if field:
+            label = field.group(1)
+            value = field.group(2).strip(" :")
+            values = [value] if value else []
+            j = i + 1
+            while j < len(lines) and is_short_value(lines[j]):
+                values.append(lines[j].strip(" ,;."))
+                j += 1
+            if values:
+                split_values = []
+                for item in values:
+                    parts = re.split(
+                        r"\s+(?=(?:Режим записи|Периодичность|Тип регистра)\b)",
+                        item,
+                    )
+                    split_values.extend(part.strip(" ,;.") for part in parts if part.strip(" ,;."))
+                values = split_values
+            if label.lower().startswith("ресурс"):
+                pieces = []
+                for item in values:
+                    pieces.extend(split_resources(item.strip(" ,")))
+                if not pieces:
+                    out.append("- Ресурсы: нет")
+                else:
+                    for piece in pieces:
+                        out.append(f"- Ресурс: {piece.strip(' ,')}")
+            elif label.lower().startswith("измерен"):
+                if len(values) > 1 and all("," not in item for item in values):
+                    joined = ", ".join(item.strip(" ,") for item in values)
+                else:
+                    joined = comma_names(", ".join(values) if values else "нет")
+                out.append(f"- {label}: {joined or 'нет'}")
+            elif label.lower().startswith("регистратор"):
+                joined = comma_names(" ".join(values))
+                out.append(f"- Регистраторы: {joined}")
+            elif label.lower().startswith("вид"):
+                joined = comma_names(", ".join(values) if values else "")
+                out.append(f"- {label}: {joined}".rstrip(": "))
+                while j < len(lines) and is_account_line(lines[j]):
+                    for item in format_subconto_tail(lines[j]):
+                        out.append(f"- {item}")
+                    j += 1
+            else:
+                joined = comma_names(", ".join(v for v in values if v))
+                out.append(f"- {label}: {joined}" if joined else f"- {label}")
+            i = j
+            continue
+        if HOW_OBJECT.match(line) or line.lower().startswith("виды субконто"):
+            if out and out[-1] != "":
+                out.append("")
+            if line.lower().startswith("виды субконто"):
+                value = line.split(":", 1)[1].strip() if ":" in line else ""
+                out.append(f"Виды субконто: {comma_names(value)}" if value else "Виды субконто")
+                j = i + 1
+                consumed = False
+                while j < len(lines) and (
+                    is_account_line(lines[j])
+                    or "субконто" in lines[j].lower()
+                    or "суммовой" in lines[j].lower()
+                ):
+                    for item in format_subconto_tail(lines[j]):
+                        out.append(f"- {item}")
+                    j += 1
+                    consumed = True
+                if consumed:
+                    i = j
+                    continue
+            else:
+                out.append(line)
+            i += 1
+            continue
+        if out and out[-1] != "" and not out[-1].startswith("- "):
+            # keep short register properties under the object as list items
+            if is_short_value(line) and HOW_OBJECT.match(out[-1] if out[-1] else ""):
+                out.append(f"- {line}")
+                i += 1
+                continue
+        if out and out[-1].startswith("- ") and is_short_value(line):
+            out.append(f"- {line}")
+            i += 1
+            continue
+        if is_account_line(line) and (
+            "субконто" in line.lower()
+            or "суммовой" in line.lower()
+            or "количественный" in line.lower()
+            or "валютный" in line.lower()
+        ):
+            if out and out[-1] != "":
+                out.append("")
+            for item in format_subconto_tail(line):
+                out.append(f"- {item}")
+            i += 1
+            continue
+        if out and out[-1] != "":
+            out.append("")
+        out.append(line)
+        i += 1
+    spaced = []
+    for line in out:
+        if line.startswith("- ") and spaced and spaced[-1] and not spaced[-1].startswith("- "):
+            spaced.append("")
+        spaced.append(line)
+    text = "\n".join(spaced)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def format_how_blob(text):
     text = re.sub(r"\s+", " ", text).strip()
+    text = strip_cut_ellipsis(text)
     for marker in MARKERS:
         start = 0
         while True:
@@ -233,22 +522,23 @@ def format_how(text):
             if index == 0 or (index > 0 and text[index - 1] in "([«"):
                 start = index + len(marker)
                 continue
-            text = text[:index].rstrip() + "\n\n" + text[index:]
-            start = index + len(marker) + 2
-    for mark in FIELD_MARKS:
-        text = text.replace(" " + mark, "\n- " + mark)
-    blocks = []
-    for part in re.split(r"\n\s*\n", text):
-        part = part.strip()
-        if "\n- " in part:
-            head, rest = part.split("\n- ", 1)
-            part = head.rstrip() + "\n\n- " + rest
-        blocks.append(part)
-    return "\n\n".join(blocks).strip()
+            text = text[:index].rstrip() + "\n" + text[index:]
+            start = index + len(marker) + 1
+    return format_how_lines(text)
+
+
+def format_how(text):
+    text = text.replace("\r\n", "\n").strip()
+    if not text:
+        return ""
+    if "\n" in text:
+        return format_how_lines(text)
+    return format_how_blob(text)
 
 
 def theme_of(how, fallback):
     text = format_how(how).split("\n\n", 1)[0].strip()
+    text = re.sub(r"\s+", " ", text)
     if not text:
         return fallback
     if len(text) <= 220:
@@ -256,8 +546,18 @@ def theme_of(how, fallback):
     dot = text.find(". ")
     if 40 <= dot <= 220:
         return text[: dot + 1]
-    cut = text.rfind(" ", 0, 220)
-    return text[: cut if cut > 40 else 220].rstrip(" ,;") + "…"
+    window = text[:220]
+    for sep in (". ", "; ", ", ", " "):
+        cut = window.rfind(sep)
+        if cut >= 80:
+            piece = window[:cut].rstrip(" ,;.")
+            words = piece.split()
+            while words and words[-1].lower() in {"и", "с", "в", "на", "по", "для", "или", "а", "но", "к", "от", "до", "из"}:
+                words.pop()
+            piece = " ".join(words).rstrip(" ,;.")
+            if piece:
+                return piece + "."
+    return window.rstrip(" ,;.") + "."
 
 
 def parse_note(text):

@@ -8,8 +8,8 @@ theme:
   name: material
   language: ru
   font:
-    text: Source Sans 3
-    code: JetBrains Mono
+    text: IBM Plex Sans
+    code: IBM Plex Mono
   palette:
     - scheme: slate
       primary: teal
